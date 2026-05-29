@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DKHTKA - Tes Kemampuan Akademik 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #f0f7ff;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-blur: blur(20px);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.9);
+            --radius-m3: 24px;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --color-math: #3b82f6;
+            --color-indo: #ec4899;
+            --baik: #10b981;
+            --memadai: #f59e0b;
+            --kurang: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Container Mobile-First */
+        .container-mobile {
+            width: 100%;
+            max-width: 440px;
+            background: transparent;
+            min-height: 100vh;
+            padding: 20px 20px 100px 20px;
+            position: relative;
+        }
+
+        /* Header Sekolah */
+        .header-app {
+            text-align: center;
+            margin-bottom: 24px;
+            padding: 16px;
+        }
+        .header-app h1 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+        }
+        .header-app p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* M3 Expressive Glass Panel */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+            border-radius: var(--radius-m3);
+            padding: 24px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+            margin-bottom: 20px;
+        }
+
+        /* Form Pencarian */
+        .search-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .search-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 16px;
+        }
+        .input-group i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+        .input-field {
+            width: 100%;
+            padding: 16px 16px 16px 48px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            background: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            border-color: var(--color-math);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+        .btn-search {
+            width: 100%;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        .btn-search:active {
+            transform: scale(0.98);
+        }
+
+        /* Loading Spinner */
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(59, 130, 246, 0.1);
+            border-top: 5px solid var(--color-math);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .loading-text {
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-math);
+            animation: pulse 1.2s infinite ease-in-out;
+        }
+
+        /* Keyframes Animasi */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: cubic-bezier(0.215, 0.610, 0.355, 1.000) scale3d(0.3, 0.3, 0.3); }
+            20% { transform: scale3d(1.1, 1.1, 1.1); }
+            40% { transform: scale3d(0.9, 0.9, 0.9); }
+            60% { opacity: 1; transform: scale3d(1.03, 1.03, 1.03); }
+            80% { transform: scale3d(0.97, 0.97, 0.97); }
+            100% { opacity: 1; transform: scale3d(1, 1, 1); }
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Kartu Hasil Kelulusan */
+        .result-card {
+            display: none;
+            animation: bounceIn 0.8s forwards;
+        }
+
+        /* Tema Khusus Juara / Rank */
+        .rank-1 {
+            background: linear-gradient(-45deg, #d1fae5, #a7f3d0, #ecfdf5, #a7f3d0);
+            background-size: 400% 400%;
+            animation: bounceIn 0.8s forwards, shimmer 6s ease infinite;
+            border: 3px solid #34d399 !important;
+            box-shadow: 0 12px 24px rgba(52, 211, 153, 0.25);
+        }
+        .rank-2 {
+            background: linear-gradient(135deg, #e0f2fe, #bfdbfe);
+            border: 2px solid #60a5fa !important;
+            box-shadow: 0 12px 24px rgba(96, 165, 250, 0.2);
+        }
+        .rank-3 {
+            background: linear-gradient(135deg, #ffedd5, #fdbb74);
+            border: 2px solid #fb923c !important;
+            box-shadow: 0 12px 24px rgba(251, 146, 60, 0.2);
+        }
+
+        /* Elemen Interior Kartu */
+        .badge-rank {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .badge-1 { background: #10b981; color: white; }
+        .badge-2 { background: #3b82f6; color: white; }
+        .badge-3 { background: #f59e0b; color: white; }
+        .badge-netral { background: #64748b; color: white; }
+
+        /* Mapel Row Layout Vertikal Anti-Tabrakan */
+        .mapel-box {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .mapel-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: flex-start;
+        }
+        .mapel-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .mapel-predikat {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            width: auto;
+        }
+        .pred-baik { background-color: rgba(16, 185, 129, 0.15); color: var(--baik); }
+        .pred-memadai { background-color: rgba(245, 158, 11, 0.15); color: var(--memadai); }
+        .pred-kurang { background-color: rgba(239, 68, 68, 0.15); color: var(--kurang); }
+
+        .mapel-score {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        /* Kaki Kartu */
+        .card-footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.1);
+        }
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+        .footer-label { color: var(--text-secondary); font-weight: 500; }
+        .footer-val { color: var(--text-primary); font-weight: 700; text-align: right; }
+        .footer-name { font-size: 15px; font-weight: 800; text-transform: uppercase; color: #0f172a; }
+
+        .rata-kombinasi {
+            background: var(--text-primary);
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .rata-kombinasi span:first-child { font-size: 12px; font-weight: 600; opacity: 0.8; }
+        .rata-kombinasi span:last-child { font-size: 18px; font-weight: 800; }
+
+        /* NOT FOUND PANEL */
+        .error-panel {
+            display: none;
+            text-align: center;
+            color: var(--kurang);
+            animation: bounceIn 0.5s forwards;
+        }
+        .error-panel i { font-size: 40px; margin-bottom: 12px; }
+        .error-panel p { font-size: 14px; font-weight: 600; }
+
+        /* KONTEN LAMAN HOME (STATISTIK) */
+        .page-content { display: none; }
+        .page-active { display: block; }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .stat-box {
+            background: rgba(255,255,255,0.7);
+            padding: 14px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .stat-box i { font-size: 20px; margin-bottom: 6px; }
+        .stat-box.mat i { color: var(--color-math); }
+        .stat-box.indo i { color: var(--color-indo); }
+        .stat-box h4 { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; }
+        .stat-box .num { font-size: 20px; font-weight: 800; margin-top: 4px; }
+
+        .chart-section {
+            margin-top: 16px;
+        }
+        .chart-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .chart-row {
+            margin-bottom: 10px;
+        }
+        .chart-label-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        .bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            width: 0;
+            transition: width 1s ease-in-out;
+        }
+
+        /* BOTTOM NAVBAR FIXED */
+        .bottom-navbar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.04);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            z-index: 999;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+        .nav-item i {
+            font-size: 18px;
+            transition: all 0.2s ease;
+        }
+        .nav-item.active {
+            color: var(--color-math);
+        }
+        .nav-item.active i {
+            transform: translateY(-2px);
+            color: var(--color-math);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-mobile">
+        
+        <div class="header-app">
+            <h1>TES KEMAMPUAN AKADEMIK 2026</h1>
+            <p>SD NEGERI SODONG 01</p>
+        </div>
+
+        <div id="page-nilaiku" class="page-content page-active">
+            
+            <div class="glass-panel" id="search-box">
+                <div class="search-title">Buka Amplop Nilai</div>
+                <div class="search-desc">Masukkan 10-digit NISN resmi Anda untuk melihat hasil ujian individual.</div>
+                
+                <div class="input-group">
+                    <i class="fa-solid fa-id-card"></i>
+                    <input type="number" id="nisn-input" class="input-field" placeholder="Contoh: 3131636750" pattern="[0-9]*" inputmode="numeric">
+                </div>
+                
+                <button class="btn-search" onclick="prosesPencarian()">
+                    <i class="fa-solid fa-envelope-open-text"></i> &nbsp;Buka Hasil Nilai
+                </button>
+            </div>
+
+            <div class="loading-container" id="loading-state">
+                <div class="spinner"></div>
+                <div class="loading-text">Memvalidasi Data Ujian...</div>
+            </div>
+
+            <div class="glass-panel error-panel" id="error-state">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p>NISN tidak ditemukan! Periksa kembali nomor yang Anda masukkan atau hubungi Wali Kelas.</p>
+            </div>
+
+            <div class="glass-panel result-card" id="result-state">
+                </div>
+
+        </div>
+
+        <div id="page-home" class="page-content">
+            
+            <div class="glass-panel">
+                <div class="search-title" style="text-align:left; margin-bottom:16px;">Ringkasan Kelas</div>
+                
+                <div class="stat-grid">
+                    <div class="stat-box mat">
+                        <i class="fa-solid fa-calculator"></i>
+                        <h4>Rata-Rata Matematika</h4>
+                        <div class="num" id="avg-mat-display">0.00</div>
+                    </div>
+                    <div class="stat-box indo">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h4>Rata-Rata B. Indonesia</h4>
+                        <div class="num" id="avg-indo-display">0.00</div>
+                    </div>
+                </div>
+
+                <hr style="border:0; border-top:1px solid #e2e8f0; margin:20px 0;">
+
+                <div class="chart-section">
+                    <div class="chart-title">
+                        <i class="fa-solid fa-chart-bar" style="color:var(--color-math)"></i> Distribusi Nilai Matematika
+                    </div>
+                    
+                    <div class="chart-row">
+                        <div class="chart-label-bar"><span>Baik</span><span id="m-baik-cnt">0 Siswa</span></div>
+                        <div class="bar-container"><div class="bar-fill" id="bar-m-baik" style="background:var(--baik)"></div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label-bar"><span>Memadai</span><span id="m-memadai-cnt">0 Siswa</span></div>
+                        <div class="bar-container"><div class="bar-fill" id="bar-m-memadai" style="background:var(--memadai)"></div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label-bar"><span>Kurang</span><span id="m-kurang-cnt">0 Siswa</span></div>
+                        <div class="bar-container"><div class="bar-fill" id="bar-m-kurang" style="background:var(--kurang)"></div></div>
+                    </div>
+                </div>
+
+                <div class="chart-section" style="margin-top: 24px;">
+                    <div class="chart-title">
+                        <i class="fa-solid fa-chart-bar" style="color:var(--color-indo)"></i> Distribusi Nilai B. Indonesia
+                    </div>
+                    
+                    <div class="chart-row">
+                        <div class="chart-label-bar"><span>Baik</span><span id="b-baik-cnt">0 Siswa</span></div>
+                        <div class="bar-container"><div class="bar-fill" id="bar-b-baik" style="background:var(--baik)"></div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label-bar"><span>Memadai</span><span id="b-memadai-cnt">0 Siswa</span></div>
+                        <div class="bar-container"><div class="bar-fill" id="bar-b-memadai" style="background:var(--memadai)"></div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label-bar"><span>Kurang</span><span id="b-kurang-cnt">0 Siswa</span></div>
+                        <div class="bar-container"><div class="bar-fill" id="bar-b-kurang" style="background:var(--kurang)"></div></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <nav class="bottom-navbar">
+            <div class="nav-item" id="nav-home" onclick="gantiLaman('home')">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item active" id="nav-nilaiku" onclick="gantiLaman('nilaiku')">
+                <i class="fa-solid fa-address-card"></i>
+                <span>Nilaiku</span>
+            </div>
+        </nav>
+
+    </div>
+
+    <script>
+        // --- 1. DATA EKSTRAKSI LENGKAP 64 SISWA ---
+        const dataMentahSiswa = [
+            { nisn: "3131636750", nama: "ALZENA JIHAN FITRIYAH", mat: 36.67, p_mat: "Memadai", ind: 56.67, p_ind: "Memadai" },
+            { nisn: "0145979510", nama: "MUHAMAD RAYKA", mat: 46.67, p_mat: "Memadai", ind: 50.00, p_ind: "Memadai" },
+            { nisn: "0143621173", nama: "KEVIN ALVARO REVATA", mat: 53.33, p_mat: "Memadai", ind: 80.00, p_ind: "Baik" },
+            { nisn: "0136041023", nama: "RAISA DESTIARA PUTRI", mat: 60.00, p_mat: "Baik", ind: 83.33, p_ind: "Baik" },
+            { nisn: "0134934831", nama: "MUHAMAD KRIS ANDIKA", mat: 36.67, p_mat: "Memadai", ind: 46.67, p_ind: "Kurang" },
+            { nisn: "3137538944", nama: "DIAN", mat: 23.33, p_mat: "Kurang", ind: 56.67, p_ind: "Memadai" },
+            { nisn: "3130672893", nama: "FHATIR REZKY RAMADHAN", mat: 26.67, p_mat: "Kurang", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "3134668928", nama: "NABILA INDRIYANI", mat: 36.67, p_mat: "Memadai", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "3147972569", nama: "MUHAMAD RAMDHANI", mat: 56.67, p_mat: "Baik", ind: 80.00, p_ind: "Baik" },
+            { nisn: "3140746167", nama: "MARSYA NABILA HAKIM", mat: 46.67, p_mat: "Memadai", ind: 73.33, p_ind: "Memadai" },
+            { nisn: "0139907006", nama: "NAZWA NUR ISLAMIYAH", mat: 60.00, p_mat: "Baik", ind: 93.33, p_ind: "Baik" },
+            { nisn: "3143349020", nama: "KHANZA MUFIDAH", mat: 46.67, p_mat: "Memadai", ind: 60.00, p_ind: "Memadai" },
+            { nisn: "3141645499", nama: "OASE SARI SALMA", mat: 46.67, p_mat: "Memadai", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "3132621802", nama: "SALSA ASYIFA DAULAY", mat: 36.67, p_mat: "Memadai", ind: 66.67, p_ind: "Memadai" },
+            { nisn: "3136424884", nama: "EL FATHAN IRAWAN", mat: 50.00, p_mat: "Memadai", ind: 70.00, p_ind: "Memadai" },
+            { nisn: "3132461199", nama: "RISMA", mat: 10.00, p_mat: "Kurang", ind: 50.00, p_ind: "Memadai" },
+            { nisn: "3138934638", nama: "MUHAMAD FATIR AL FARIJI", mat: 40.00, p_mat: "Memadai", ind: 43.33, p_ind: "Kurang" },
+            { nisn: "0143195871", nama: "AQILA MEILIA DARMANSYAH", mat: 46.67, p_mat: "Memadai", ind: 66.67, p_ind: "Memadai" },
+            { nisn: "3145027006", nama: "RIZKI FEBRIYAN", mat: 50.00, p_mat: "Memadai", ind: 73.33, p_ind: "Memadai" },
+            { nisn: "3132839663", nama: "ARFAN IBRAHIM", mat: 20.00, p_mat: "Kurang", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "3138650561", nama: "YUSUF ADITYA RACHMAN", mat: 40.00, p_mat: "Memadai", ind: 76.67, p_ind: "Baik" },
+            { nisn: "3140176401", nama: "HANNA ISNAINI AFFANTI", mat: 26.67, p_mat: "Kurang", ind: 76.67, p_ind: "Baik" },
+            { nisn: "3134133861", nama: "ADKHA PRASETYO PRABOWO", mat: 40.00, p_mat: "Memadai", ind: 70.00, p_ind: "Memadai" },
+            { nisn: "3138940789", nama: "AZKA ALDRIC PUTRA PRATAMA", mat: 26.67, p_mat: "Kurang", ind: 60.00, p_ind: "Memadai" },
+            { nisn: "3146135498", nama: "MUHAMMAD HUSNI MUBAROK AL-MANAF", mat: 23.33, p_mat: "Kurang", ind: 73.33, p_ind: "Memadai" },
+            { nisn: "3140756205", nama: "PANDU PRATAMA", mat: 33.33, p_mat: "Memadai", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "0144467454", nama: "MUHAMAD ARQAN RAMADHAN", mat: 43.33, p_mat: "Memadai", ind: 70.00, p_ind: "Memadai" },
+            { nisn: "3144956287", nama: "REYNA ZIPANA DENISA", mat: 53.33, p_mat: "Memadai", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "0145142995", nama: "DASTAN SUGIRI RAHMAT", mat: 36.67, p_mat: "Memadai", ind: 80.00, p_ind: "Baik" },
+            { nisn: "3133904706", nama: "ZAHRA APRILLIYA", mat: 53.33, p_mat: "Memadai", ind: 83.33, p_ind: "Baik" },
+            { nisn: "0144948146", nama: "MUHAMAD PUTRA ALBANTANI SUBEKTI", mat: 33.33, p_mat: "Memadai", ind: 33.33, p_ind: "Kurang" },
+            { nisn: "0138796667", nama: "RIYAN FERDIANSYAH", mat: 43.33, p_mat: "Memadai", ind: 43.33, p_ind: "Kurang" },
+            { nisn: "3131071022", nama: "INDRA REZKY NUGRAHA", mat: 30.00, p_mat: "Kurang", ind: 50.00, p_ind: "Memadai" },
+            { nisn: "3135969394", nama: "INDAH DELA AGUSTIN", mat: 30.00, p_mat: "Kurang", ind: 73.33, p_ind: "Memadai" },
+            { nisn: "3137709970", nama: "SRI ADELIA FUTRI", mat: 63.33, p_mat: "Baik", ind: 66.67, p_ind: "Memadai" },
+            { nisn: "3148850677", nama: "M. ZAKHIR RAFKA SANDIANA PUTRA", mat: 60.00, p_mat: "Baik", ind: 80.00, p_ind: "Baik" },
+            { nisn: "3143230921", nama: "SHIDARTA MANGGALA PUTTA", mat: 36.67, p_mat: "Memadai", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "0139784291", nama: "MUHAMAD QAIS TABANI", mat: 46.67, p_mat: "Memadai", ind: 86.67, p_ind: "Baik" },
+            { nisn: "3147591144", nama: "MUHAMAD NAZRIL PRATAMA", mat: 46.67, p_mat: "Memadai", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "0131136774", nama: "NADIRA NUR OKTAVIANI", mat: 36.67, p_mat: "Memadai", ind: 86.67, p_ind: "Baik" },
+            { nisn: "0136927568", nama: "GALVIN EPRAY PURBA", mat: 50.00, p_mat: "Memadai", ind: 83.33, p_ind: "Baik" },
+            { nisn: "0149730934", nama: "MUHAMAD RANGGA ARDYANSYAH", mat: 26.67, p_mat: "Kurang", ind: 73.33, p_ind: "Memadai" },
+            { nisn: "3131657827", nama: "WELYANA KEYSA RIZARA", mat: 26.67, p_mat: "Kurang", ind: 70.00, p_ind: "Memadai" },
+            { nisn: "0132164115", nama: "NAZWA FADILLAH", mat: 33.33, p_mat: "Memadai", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "3132825871", nama: "RISTI FITRIA JANNATU SAUQIYA", mat: 46.67, p_mat: "Memadai", ind: 76.67, p_ind: "Baik" },
+            { nisn: "3139627020", nama: "AFIFAH HASNA HERMAWANTO", mat: 53.33, p_mat: "Memadai", ind: 83.33, p_ind: "Baik" },
+            { nisn: "3140655046", nama: "ICHA MOLINA", mat: 46.67, p_mat: "Memadai", ind: 66.67, p_ind: "Memadai" },
+            { nisn: "3149926003", nama: "KHAQIFAH NAYLA ZAKIRAH", mat: 36.67, p_mat: "Memadai", ind: 66.67, p_ind: "Memadai" },
+            { nisn: "3144995931", nama: "MEYLIPAH PENTANA SIRINGO RINGO", mat: 40.00, p_mat: "Memadai", ind: 56.67, p_ind: "Memadai" },
+            { nisn: "3136794289", nama: "RISKI ALBUKHORI", mat: 43.33, p_mat: "Memadai", ind: 60.00, p_ind: "Memadai" },
+            { nisn: "3140502316", nama: "FELICIA MARITO", mat: 66.67, p_mat: "Baik", ind: 90.00, p_ind: "Baik" },
+            { nisn: "3138204817", nama: "SINTA ENJILINA", mat: 40.00, p_mat: "Memadai", ind: 86.67, p_ind: "Baik" },
+            { nisn: "0145187395", nama: "REGINA PUTRI", mat: 26.67, p_mat: "Kurang", ind: 46.67, p_ind: "Kurang" },
+            { nisn: "0134924459", nama: "DARREL AXEL ANGELO", mat: 36.67, p_mat: "Memadai", ind: 86.67, p_ind: "Baik" },
+            { nisn: "3133216198", nama: "DIAZ FAJAR RAMADHAN", mat: 70.00, p_mat: "Baik", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "0134292725", nama: "MUTIARA ANINDITA PUTRI ARDIANTO", mat: 30.00, p_mat: "Kurang", ind: 66.67, p_ind: "Memadai" },
+            { nisn: "0146578855", nama: "NURI MAULIDA", mat: 30.00, p_mat: "Kurang", ind: 80.00, p_ind: "Baik" },
+            { nisn: "3135236931", nama: "AMANDA DWI RAMADHANI", mat: 30.00, p_mat: "Kurang", ind: 66.67, p_ind: "Memadai" },
+            { nisn: "3130075273", nama: "ASH HABUR DIMAS PRASETYO", mat: 30.00, p_mat: "Kurang", ind: 63.33, p_ind: "Memadai" },
+            { nisn: "3130154068", nama: "MARVEL ALDIANSYAH", mat: 36.67, p_mat: "Memadai", ind: 53.33, p_ind: "Memadai" },
+            { nisn: "0148538724", nama: "ASYIFA AQILLA YUSUP", mat: 70.00, p_mat: "Baik", ind: 86.67, p_ind: "Baik" },
+            { nisn: "3147525250", nama: "MUTIARA IZZATUNNISA", mat: 36.67, p_mat: "Memadai", ind: 76.67, p_ind: "Baik" },
+            { nisn: "0139795286", nama: "RIRIS MARWAH", mat: 26.67, p_mat: "Kurang", ind: 33.33, p_ind: "Kurang" },
+            { nisn: "0135030595", nama: "MUHAMMAD AFFAN NURMAJID", mat: 33.33, p_mat: "Memadai", ind: 63.33, p_ind: "Memadai" }
+        ];
+
+        // --- 2. LOGIKA PROSES & PERINGKAT OTOMATIS ---
+        let listSiswa Berperingkat = [];
+        let statistikKelas = {
+            totalMat: 0, totalIndo: 0,
+            matBaik: 0, matMemadai: 0, matKurang: 0,
+            indoBaik: 0, indoMemadai: 0, indoKurang: 0
+        };
+
+        function kalkulasiDataPeringkat() {
+            // Hitung rata-rata kombinasi individu
+            let proses = dataMentahSiswa.map(siswa => {
+                let rataKombinasi = (siswa.mat + siswa.ind) / 2;
+                return { ...siswa, rata: parseFloat(rataKombinasi.toFixed(2)) };
+            });
+
+            // Urutkan kombinasi tertinggi ke terendah
+            proses.sort((a, b) => b.rata - a.rata);
+
+            // Berikan rank (1 s.d 64) & Hitung Agregasi Statistik Kolektif Anonim
+            listSiswaBerperingkat = proses.map((siswa, indeks) => {
+                // Menghitung statistik kelas sekalian
+                statistikKelas.totalMat += siswa.mat;
+                statistikKelas.totalIndo += siswa.ind;
+
+                if (siswa.p_mat === "Baik") statistikKelas.matBaik++;
+                else if (siswa.p_mat === "Memadai") statistikKelas.matMemadai++;
+                else if (siswa.p_mat === "Kurang") statistikKelas.matKurang++;
+
+                if (siswa.p_ind === "Baik") statistikKelas.indoBaik++;
+                else if (siswa.p_ind === "Memadai") statistikKelas.indoMemadai++;
+                else if (siswa.p_ind === "Kurang") statistikKelas.indoKurang++;
+
+                return { ...siswa, rank: indeks + 1 };
+            });
+        }
+
+        // --- 3. LOGIKA INTERAKSI & NAVIGASI NAVBAR ---
+        function gantiLaman(namaLaman) {
+            document.querySelectorAll('.page-content').forEach(el => el.classList.remove('page-active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+            if(namaLaman === 'home') {
+                document.getElementById('page-home').classList.add('page-active');
+                document.getElementById('nav-home').classList.add('active');
+                renderStatistikLayar();
+            } else {
+                document.getElementById('page-nilaiku').classList.add('page-active');
+                document.getElementById('nav-nilaiku').classList.add('active');
+            }
+        }
+
+        // Render Grafik Rekapitulasi Anonim Laman Home
+        function renderStatistikLayar() {
+            const jumlahSiswa = listSiswaBerperingkat.length;
+            
+            document.getElementById('avg-mat-display').innerText = (statistikKelas.totalMat / jumlahSiswa).toFixed(2);
+            document.getElementById('avg-indo-display').innerText = (statistikKelas.totalIndo / jumlahSiswa).toFixed(2);
+
+            // Set text hitungan counter
+            document.getElementById('m-baik-cnt').innerText = statistikKelas.matBaik + " Siswa";
+            document.getElementById('m-memadai-cnt').innerText = statistikKelas.matMemadai + " Siswa";
+            document.getElementById('m-kurang-cnt').innerText = statistikKelas.matKurang + " Siswa";
+
+            document.getElementById('b-baik-cnt').innerText = statistikKelas.indoBaik + " Siswa";
+            document.getElementById('b-memadai-cnt').innerText = statistikKelas.indoMemadai + " Siswa";
+            document.getElementById('b-kurang-cnt').innerText = statistikKelas.indoKurang + " Siswa";
+
+            // Trigger transisi CSS Bar Fill menggunakan timeout
+            setTimeout(() => {
+                document.getElementById('bar-m-baik').style.width = ((statistikKelas.matBaik / jumlahSiswa) * 100) + "%";
+                document.getElementById('bar-m-memadai').style.width = ((statistikKelas.matMemadai / jumlahSiswa) * 100) + "%";
+                document.getElementById('bar-m-kurang').style.width = ((statistikKelas.matKurang / jumlahSiswa) * 100) + "%";
+
+                document.getElementById('bar-b-baik').style.width = ((statistikKelas.indoBaik / jumlahSiswa) * 100) + "%";
+                document.getElementById('bar-b-memadai').style.width = ((statistikKelas.indoBenjamin / jumlahSiswa) * 100) || ((statistikKelas.indoMemadai / jumlahSiswa) * 100) + "%";
+                document.getElementById('bar-b-kurang').style.width = ((statistikKelas.indoKurang / jumlahSiswa) * 100) + "%";
+            }, 100);
+        }
+
+        // --- 4. ENGINE PENCARIAN & DRAMATIC SURPRISE EFFECT ---
+        function prosesPencarian() {
+            const inputVal = document.getElementById('nisn-input').value.trim();
+            const searchBox = document.getElementById('search-box');
+            const loadingState = document.getElementById('loading-state');
+            const errorState = document.getElementById('error-state');
+            const resultState = document.getElementById('result-state');
+
+            // Reset view state awal
+            errorState.style.display = 'none';
+            resultState.style.display = 'none';
+
+            if (inputVal === "") {
+                alert("Harap masukkan NISN terlebih dahulu!");
+                return;
+            }
+
+            // Cari kecocokan data real-time berbasis token NISN
+            const targetSiswa = listSiswaBerperingkat.find(s => s.nisn.includes(inputVal) || inputVal === s.nisn);
+
+            // Tampilkan Efek Loading Dramatis selama 1,2 detik
+            searchBox.style.display = 'none';
+            loadingState.style.display = 'flex';
+
+            setTimeout(() => {
+                loadingState.style.display = 'none';
+
+                if (targetSiswa) {
+                    // Tentukan tema rank kelas visual kartu
+                    let temaClass = 'm3-glass';
+                    let lencana = `<span class="badge-rank badge-netral"><i class="fa-solid fa-hashtag"></i> Rank ${targetSiswa.rank}</span>`;
+
+                    if (targetSiswa.rank === 1) {
+                        temaClass = 'rank-1';
+                        lencana = `<span class="badge-rank badge-1"><i class="fa-solid fa-trophy"></i> Juara 1</span>`;
+                    } else if (targetSiswa.rank === 2) {
+                        temaClass = 'rank-2';
+                        lencana = `<span class="badge-rank badge-2"><i class="fa-solid fa-medal"></i> Juara 2</span>`;
+                    } else if (targetSiswa.rank === 3) {
+                        temaClass = 'rank-3';
+                        lencana = `<span class="badge-rank badge-3"><i class="fa-solid fa-award"></i> Juara 3</span>`;
+                    }
+
+                    // Tentukan class badge predikat sub-item mapel
+                    const classPMat = targetSiswa.p_mat === "Baik" ? "pred-baik" : (targetSiswa.p_mat === "Memadai" ? "pred-memadai" : "pred-kurang");
+                    const classPInd = targetSiswa.p_ind === "Baik" ? "pred-baik" : (targetSiswa.p_ind === "Memadai" ? "pred-memadai" : "pred-kurang");
+
+                    // Injeksi Template Struktur Dom Anti-Tabrak Sisi Kanan/Kiri HP
+                    resultState.className = `glass-panel result-card ${temaClass}`;
+                    resultState.innerHTML = `
+                        ${lencana}
+                        
+                        <div class="mapel-box">
+                            <div class="mapel-info">
+                                <span class="mapel-name">Matematika</span>
+                                <span class="mapel-predikat ${classPMat}">${targetSiswa.p_mat}</span>
+                            </div>
+                            <div class="mapel-score">${targetSiswa.mat.toFixed(2)}</div>
+                        </div>
+
+                        <div class="mapel-box">
+                            <div class="mapel-info">
+                                <span class="mapel-name">Bahasa Indonesia</span>
+                                <span class="mapel-predikat ${classPInd}">${targetSiswa.p_ind}</span>
+                            </div>
+                            <div class="mapel-score">${targetSiswa.ind.toFixed(2)}</div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="footer-row">
+                                <span class="footer-label">Nama Lengkap</span>
+                                <span class="footer-val footer-name">${targetSiswa.nama}</span>
+                            </div>
+                            <div class="footer-row">
+                                <span class="footer-label">NISN</span>
+                                <span class="footer-val">${targetSiswa.nisn}</span>
+                            </div>
+                            
+                            <div class="rata-kombinasi">
+                                <span>RATA-RATA KOMBINASI</span>
+                                <span>${targetSiswa.rata.toFixed(2)}</span>
+                            </div>
+                        </div>
+
+                        <button class="btn-search" style="margin-top:20px; background:#475569;" onclick="kembaliCari()">
+                            <i class="fa-solid fa-arrow-rotate-left"></i> Kembali Cari
+                        </button>
+                    `;
+                    resultState.style.display = 'block';
+                } else {
+                    // Jika NISN salah / tidak cocok
+                    errorState.style.display = 'block';
+                    setTimeout(() => { kembaliCari(); }, 3500); // Otomatis reset form setelah 3.5 detik
+                }
+            }, 1200);
+        }
+
+        function kembaliCari() {
+            document.getElementById('result-state').style.display = 'none';
+            document.getElementById('error-state').style.display = 'none';
+            document.getElementById('search-box').style.display = 'block';
+            document.getElementById('nisn-input').value = "";
+        }
+
+        // Inisialisasi Lifecycle Aplikasi saat Dokumen Terbuka
+        window.onload = function() {
+            kalkulasiDataPeringkat();
+        };
+    </script>
+</body>
+</html>
